@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-pitch: #070707;
+  --color-soot: #111111;
+  --color-bone: #F2EDE4;
+  --color-bone-dim: #E6DFD3;
+  --color-brass: #B8924A;
+  --color-ink: #0F0F0F;
+}
+
+@layer base {
+  html {
+    background-color: #070707;
+    color: #F2EDE4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B8924A;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle tactile paper/film grain overlay — ultra faint, compositor-safe */
+.film-grain {
+  background-image: radial-gradient(rgba(242, 237, 228, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes subtleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: subtleReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-reveal-delay-1 {
+  animation: subtleReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-reveal-delay-2 {
+  animation: subtleReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+@keyframes heroScale {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.animate-hero-drift {
+  animation: heroScale 20s ease-in-out infinite alternate;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Aura Salon — Kallakurichi",
+  "description": "Premium editorial salon demonstration website for Aura Salon in Kallakurichi, Tamil Nadu, featuring services, signature work, expert profiles, appointment enquiry with WhatsApp integration, and interactive Google Maps location.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
